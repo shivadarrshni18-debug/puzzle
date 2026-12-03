@@ -1,0 +1,3 @@
+import{getLevel}from'./levels.js';
+export function createGameState(index=0){const level=getLevel(index);return{levelIndex:index,level,player:{...level.player},crate:{...level.crate},goal:{...level.goal},moves:0,undoLeft:level.undo,history:[],elapsed:0,timeLeft:level.time,status:'ready',shiftPhase:0,startedAt:0};}
+export function resetGameState(state){const fresh=createGameState(state.levelIndex);Object.assign(state,fresh);return state;}
