@@ -7,4 +7,5 @@ function undo(){if(state.status!=='playing')return;if(undoMove(state)){playTone(
 function win(){state.status='won';cancelAnimationFrame(frame);playTone(660,.15);celebrate();const next=state.levelIndex+1;showOverlay(ui,'ROOM CLEARED',next<LEVEL_COUNT?'Excellent planning. The next room is harder.':'You mastered both rooms. Every move counted.',next<LEVEL_COUNT?'ENTER LEVEL 02':'PLAY AGAIN',()=>begin(next<LEVEL_COUNT?next:0));}
 function lose(message){state.status='lost';cancelAnimationFrame(frame);playTone(100,.25,'sawtooth');showOverlay(ui,'PUZZLE FAILED',message,'TRY AGAIN',()=>begin(state.levelIndex));}
 function restart(){begin(state.levelIndex);}
-return{begin,move,undo,restart,getState:()=>state};}
+function pause(){if(state.status==='playing'){state.status='paused';cancelAnimationFrame(frame);}}
+return{begin,move,undo,restart,pause,getState:()=>state};}
