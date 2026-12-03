@@ -1,0 +1,5 @@
+import{TILE,DIRECTIONS}from'./constants.js';
+export function tileAt(level,x,y){if(y<0||y>=level.grid.length||x<0||x>=level.grid[0].length)return TILE.WALL;return level.grid[y][x];}
+export function isBlocked(state,x,y){const tile=tileAt(state.level,x,y);if(tile===TILE.WALL||tile===TILE.HAZARD)return true;if(tile===TILE.SHIFT&&state.shiftPhase%2===0)return true;return false;}
+export function movePlayer(state,direction){if(state.status!=='playing')return{moved:false,reason:'inactive'};const vector=DIRECTIONS[direction];if(!vector)return{moved:false};const nx=state.player.x+vector.x,ny=state.player.y+vector.y;if(isBlocked(state,nx,ny))return{moved:false,reason:'blocked'};if(nx===state.crate.x&&ny===state.crate.y){const cx=nx+vector.x,cy=ny+vector.y;if(isBlocked(state,cx,cy)|| (cx===state.player.x&&cy===state.player.y))return{moved:false,reason:'crate-blocked'};state.crate={x:cx,y:cy};}state.player={x:nx,y:ny};return{moved:true};}
+export function isSolved(state){return state.crate.x===state.goal.x&&state.crate.y===state.goal.y;}
